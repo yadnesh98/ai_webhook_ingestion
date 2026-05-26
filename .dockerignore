@@ -1,0 +1,11 @@
+.git
+.env
+.venv
+.uv-cache
+.uv-python
+.pytest_cache
+.ruff_cache
+.mypy_cache
+__pycache__
+.coverage
+htmlcov

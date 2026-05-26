@@ -1,0 +1,10 @@
+{
+  "issuer": "marine-traffic-advisory",
+  "advisory_id": "MTA-2026-04-26-EU-007",
+  "severity": "AMBER",
+  "issued_at": "2026-04-26T06:00:00Z",
+  "subject": "Ongoing congestion at Port of Antwerp-Bruges",
+  "body": "Vessel waiting times have increased due to labour action; carriers should consider rerouting.",
+  "affected_services": ["AE7", "FAL3", "Mediterranean Bridge"],
+  "expires_at": "2026-05-03T00:00:00Z"
+}

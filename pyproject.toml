@@ -1,0 +1,51 @@
+[project]
+name = "webhook-ingestion-service"
+version = "0.1.0"
+description = "Durable AI-assisted webhook normalization service."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "alembic>=1.14,<2",
+    "asyncpg>=0.30,<1",
+    "fastapi>=0.115,<1",
+    "openai>=1.68,<2",
+    "pydantic-settings>=2.8,<3",
+    "sqlalchemy[asyncio]>=2.0.38,<3",
+    "structlog>=25.1,<26",
+    "uvicorn[standard]>=0.34,<1",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28,<1",
+    "mypy>=1.15,<2",
+    "pytest>=8.3,<9",
+    "pytest-asyncio>=0.25,<1",
+    "ruff>=0.11,<1",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/webhook_ingestion"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = [".edge-*-profile*", ".uv-cache", ".uv-python", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC", "RUF"]
+ignore = ["B008"] # FastAPI dependency injection intentionally uses callable defaults.
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+packages = ["webhook_ingestion"]
+mypy_path = "src"
